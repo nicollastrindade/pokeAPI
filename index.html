@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DexNav - Pokédex Online</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/search.css">
+    <link rel="stylesheet" href="css/filters.css">
+    <link rel="stylesheet" href="css/pokemon-grid.css">
+    <link rel="stylesheet" href="css/pokemon-card.css">
+    <link rel="stylesheet" href="css/pokemon-types.css">
+    <link rel="stylesheet" href="css/pokemon-stats.css">
+    <link rel="stylesheet" href="css/load-more.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">DexNav</h1>
+            <p class="subtitle">Sua Pokédex Online Completa</p>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="search-section">
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Pesquisar Pokémon por nome ou número..."
+                        autocomplete="off"
+                    >
+                    <button id="searchBtn" class="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="search-suggestions" id="searchSuggestions"></div>
+            </section>
+
+            <section class="controls-section">
+                <div class="control-group">
+                    <button id="favoritesBtn" class="control-btn">❤️ Favoritos</button>
+                    <button id="darkModeBtn" class="control-btn" onclick="toggleDarkMode()">🌙</button>
+                </div>
+                <div class="control-group">
+                    <label for="sortSelect" style="color: rgba(255, 255, 255, 0.9); margin-right: 0.5rem;">Ordenar por:</label>
+                    <div class="custom-select">
+                        <select id="sortSelect">
+                            <option value="id">Número</option>
+                            <option value="name">Nome</option>
+                            <option value="hp">HP</option>
+                            <option value="attack">Ataque</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="filters-section">
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="normal">Normal</button>
+                    <button class="filter-btn" data-filter="fire">Fogo</button>
+                    <button class="filter-btn" data-filter="water">Água</button>
+                    <button class="filter-btn" data-filter="electric">Elétrico</button>
+                    <button class="filter-btn" data-filter="grass">Planta</button>
+                    <button class="filter-btn" data-filter="ice">Gelo</button>
+                    <button class="filter-btn" data-filter="fighting">Lutador</button>
+                    <button class="filter-btn" data-filter="poison">Veneno</button>
+                    <button class="filter-btn" data-filter="ground">Terra</button>
+                    <button class="filter-btn" data-filter="flying">Voador</button>
+                    <button class="filter-btn" data-filter="psychic">Psíquico</button>
+                    <button class="filter-btn" data-filter="bug">Inseto</button>
+                    <button class="filter-btn" data-filter="rock">Pedra</button>
+                    <button class="filter-btn" data-filter="ghost">Fantasma</button>
+                    <button class="filter-btn" data-filter="dragon">Dragão</button>
+                    <button class="filter-btn" data-filter="dark">Sombrio</button>
+                    <button class="filter-btn" data-filter="steel">Aço</button>
+                    <button class="filter-btn" data-filter="fairy">Fada</button>
+                </div>
+            </section>
+
+            <section class="pokemon-section">
+                <div class="loading" id="loading">
+                    <div class="pokeball-loader">
+                        <div class="pokeball">
+                            <div class="pokeball-top"></div>
+                            <div class="pokeball-middle"></div>
+                            <div class="pokeball-bottom"></div>
+                        </div>
+                    </div>
+                    <p>Carregando Pokémons...</p>
+                </div>
+
+                <div class="pokemon-grid" id="pokemonGrid">
+                    <!-- Pokémons serão inseridos aqui via JavaScript -->
+                </div>
+
+                <div class="load-more-container">
+                    <button id="loadMoreBtn" class="load-more-btn" style="display: none;">
+                        Carregar Mais Pokémons
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal para detalhes do Pokémon -->
+    <div class="modal" id="pokemonModal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <div class="modal-body" id="modalBody">
+                <!-- Conteúdo do modal será inserido aqui -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 DexNav. Dados fornecidos pela <a href="https://pokeapi.co/" target="_blank">PokéAPI</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
